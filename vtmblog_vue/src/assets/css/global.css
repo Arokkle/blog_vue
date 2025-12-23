@@ -1,0 +1,707 @@
+/* 全局CSS变量 */
+:root {
+  /* 颜色系统 */
+  --primary-color: #4361ee;
+  --primary-light: #e6ecff;
+  --primary-dark: #3a56d4;
+  
+  --secondary-color: #7209b7;
+  --secondary-light: #f3e6ff;
+  --secondary-dark: #5c0792;
+  
+  --success-color: #10b981;
+  --success-light: #d1fae5;
+  --success-dark: #0d9c6e;
+  
+  --warning-color: #f59e0b;
+  --warning-light: #fef3c7;
+  --warning-dark: #d97706;
+  
+  --error-color: #ef4444;
+  --error-light: #fee2e2;
+  --error-dark: #dc2626;
+  
+  --info-color: #3b82f6;
+  --info-light: #dbeafe;
+  --info-dark: #2563eb;
+  
+  /* 文本颜色 */
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --text-white: #ffffff;
+  
+  /* 背景颜色 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --bg-card: #ffffff;
+  --bg-hover: #f1f5f9;
+  --bg-code: #f8f9fa;
+  --bg-tag: #f3f4f6;
+  --bg-tag-hover: #e5e7eb;
+  
+  /* 边框颜色 */
+  --border-color: #e5e7eb;
+  --border-light: #f1f5f9;
+  --border-dark: #d1d5db;
+  
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  
+  /* 字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  
+  /* 过渡效果 */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+  
+  /* Z-index 层级 */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+/* 深色主题变量 */
+[data-theme="dark"] {
+  --primary-color: #6366f1;
+  --primary-light: #3730a3;
+  --primary-dark: #4f46e5;
+  
+  --secondary-color: #8b5cf6;
+  --secondary-light: #5b21b6;
+  --secondary-dark: #7c3aed;
+  
+  --success-color: #10b981;
+  --success-light: #065f46;
+  --success-dark: #059669;
+  
+  --warning-color: #f59e0b;
+  --warning-light: #92400e;
+  --warning-dark: #d97706;
+  
+  --error-color: #ef4444;
+  --error-light: #7f1d1d;
+  --error-dark: #dc2626;
+  
+  --info-color: #3b82f6;
+  --info-light: #1e3a8a;
+  --info-dark: #2563eb;
+  
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  --text-white: #ffffff;
+  
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --bg-tertiary: #374151;
+  --bg-card: #1f2937;
+  --bg-hover: #374151;
+  --bg-code: #1e1e1e;
+  --bg-tag: #374151;
+  --bg-tag-hover: #4b5563;
+  
+  --border-color: #374151;
+  --border-light: #4b5563;
+  --border-dark: #6b7280;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
+/* 后台管理专用变量 */
+:root {
+  --bg-admin: #f8fafc;
+  --bg-sidebar: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg-admin: #0f172a;
+  --bg-sidebar: #1e293b;
+}
+
+/* CSS重置和基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* 排版 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+code {
+  background-color: var(--bg-code);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: var(--bg-code);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+blockquote {
+  border-left: 4px solid var(--primary-color);
+  margin: 1rem 0;
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 表单元素 */
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+
+/* 工具类 */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: var(--primary-color); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+.text-success { color: var(--success-color); }
+.text-warning { color: var(--warning-color); }
+.text-error { color: var(--error-color); }
+.text-info { color: var(--info-color); }
+
+.bg-primary { background-color: var(--primary-color); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-tertiary { background-color: var(--bg-tertiary); }
+.bg-card { background-color: var(--bg-card); }
+.bg-success { background-color: var(--success-light); }
+.bg-warning { background-color: var(--warning-light); }
+.bg-error { background-color: var(--error-light); }
+.bg-info { background-color: var(--info-light); }
+
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-full { border-radius: var(--radius-full); }
+
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1; }
+
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.gap-xl { gap: var(--space-xl); }
+
+.p-xs { padding: var(--space-xs); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+
+.px-xs { padding-left: var(--space-xs); padding-right: var(--space-xs); }
+.px-sm { padding-left: var(--space-sm); padding-right: var(--space-sm); }
+.px-md { padding-left: var(--space-md); padding-right: var(--space-md); }
+.px-lg { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+.px-xl { padding-left: var(--space-xl); padding-right: var(--space-xl); }
+
+.py-xs { padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+.py-sm { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.py-md { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.py-lg { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+.py-xl { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+
+.m-auto { margin: auto; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-auto { margin-top: auto; margin-bottom: auto; }
+
+.w-full { width: 100%; }
+.w-auto { width: auto; }
+.max-w-full { max-width: 100%; }
+
+.h-full { height: 100%; }
+.h-auto { height: auto; }
+.max-h-full { max-height: 100%; }
+
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+
+/* 动画类 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-base);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+.slide-down-enter-active,
+.slide-down-leave-active {
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.slide-down-enter-from,
+.slide-down-leave-to {
+  transform: translateY(-20px);
+  opacity: 0;
+}
+
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.slide-left-enter-from,
+.slide-left-leave-to {
+  transform: translateX(20px);
+  opacity: 0;
+}
+
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.slide-right-enter-from,
+.slide-right-leave-to {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* 打印样式 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+  
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+}
+
+/* 响应式工具类 */
+@media (max-width: 640px) {
+  .sm-hidden { display: none !important; }
+  .sm-block { display: block !important; }
+  .sm-flex { display: flex !important; }
+}
+
+@media (max-width: 768px) {
+  .md-hidden { display: none !important; }
+  .md-block { display: block !important; }
+  .md-flex { display: flex !important; }
+}
+
+@media (max-width: 1024px) {
+  .lg-hidden { display: none !important; }
+  .lg-block { display: block !important; }
+  .lg-flex { display: flex !important; }
+}
+
+/* 图标字体 */
+@font-face {
+  font-family: 'iconfont';
+  src: url('../fonts/iconfont.woff2') format('woff2'),
+       url('../fonts/iconfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  font-family: 'iconfont' !important;
+  /* speak: never; */
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-home:before { content: "\e900"; }
+.icon-user:before { content: "\e901"; }
+.icon-users:before { content: "\e902"; }
+.icon-user-plus:before { content: "\e903"; }
+.icon-user-check:before { content: "\e904"; }
+.icon-user-x:before { content: "\e905"; }
+.icon-login:before { content: "\e906"; }
+.icon-logout:before { content: "\e907"; }
+.icon-bell:before { content: "\e908"; }
+.icon-bell-off:before { content: "\e909"; }
+.icon-search:before { content: "\e90a"; }
+.icon-search-off:before { content: "\e90b"; }
+.icon-menu:before { content: "\e90c"; }
+.icon-x:before { content: "\e90d"; }
+.icon-close:before { content: "\e90d"; }
+.icon-heart:before { content: "\e90e"; }
+.icon-heart-filled:before { content: "\e90f"; }
+.icon-star:before { content: "\e910"; }
+.icon-star-filled:before { content: "\e911"; }
+.icon-thumbs-up:before { content: "\e912"; }
+.icon-thumbs-down:before { content: "\e913"; }
+.icon-share:before { content: "\e914"; }
+.icon-share-2:before { content: "\e915"; }
+.icon-eye:before { content: "\e916"; }
+.icon-eye-off:before { content: "\e917"; }
+.icon-bookmark:before { content: "\e918"; }
+.icon-bookmark-filled:before { content: "\e919"; }
+.icon-edit:before { content: "\e91a"; }
+.icon-edit-2:before { content: "\e91b"; }
+.icon-edit-3:before { content: "\e91c"; }
+.icon-trash:before { content: "\e91d"; }
+.icon-trash-2:before { content: "\e91e"; }
+.icon-plus:before { content: "\e91f"; }
+.icon-minus:before { content: "\e920"; }
+.icon-check:before { content: "\e921"; }
+.icon-check-circle:before { content: "\e922"; }
+.icon-x-circle:before { content: "\e923"; }
+.icon-alert:before { content: "\e924"; }
+.icon-alert-circle:before { content: "\e925"; }
+.icon-alert-triangle:before { content: "\e926"; }
+.icon-info:before { content: "\e927"; }
+.icon-info-circle:before { content: "\e928"; }
+.icon-help-circle:before { content: "\e929"; }
+.icon-question-circle:before { content: "\e92a"; }
+.icon-message:before { content: "\e92b"; }
+.icon-message-square:before { content: "\e92c"; }
+.icon-message-circle:before { content: "\e92d"; }
+.icon-chat:before { content: "\e92e"; }
+.icon-mail:before { content: "\e92f"; }
+.icon-mail-open:before { content: "\e930"; }
+.icon-send:before { content: "\e931"; }
+.icon-link:before { content: "\e932"; }
+.icon-link-2:before { content: "\e933"; }
+.icon-external-link:before { content: "\e934"; }
+.icon-image:before { content: "\e935"; }
+.icon-camera:before { content: "\e936"; }
+.icon-video:before { content: "\e937"; }
+.icon-music:before { content: "\e938"; }
+.icon-film:before { content: "\e939"; }
+.icon-file:before { content: "\e93a"; }
+.icon-file-text:before { content: "\e93b"; }
+.icon-file-plus:before { content: "\e93c"; }
+.icon-folder:before { content: "\e93d"; }
+.icon-folder-plus:before { content: "\e93e"; }
+.icon-download:before { content: "\e93f"; }
+.icon-upload:before { content: "\e940"; }
+.icon-save:before { content: "\e941"; }
+.icon-copy:before { content: "\e942"; }
+.icon-clipboard:before { content: "\e943"; }
+.icon-calendar:before { content: "\e944"; }
+.icon-clock:before { content: "\e945"; }
+.icon-watch:before { content: "\e946"; }
+.icon-sun:before { content: "\e947"; }
+.icon-moon:before { content: "\e948"; }
+.icon-cloud:before { content: "\e949"; }
+.icon-cloud-rain:before { content: "\e94a"; }
+.icon-wifi:before { content: "\e94b"; }
+.icon-wifi-off:before { content: "\e94c"; }
+.icon-battery:before { content: "\e94d"; }
+.icon-battery-charging:before { content: "\e94e"; }
+.icon-settings:before { content: "\e94f"; }
+.icon-tool:before { content: "\e950"; }
+.icon-lock:before { content: "\e951"; }
+.icon-unlock:before { content: "\e952"; }
+.icon-shield:before { content: "\e953"; }
+.icon-shield-off:before { content: "\e954"; }
+.icon-filter:before { content: "\e955"; }
+.icon-sliders:before { content: "\e956"; }
+.icon-grid:before { content: "\e957"; }
+.icon-layout:before { content: "\e958"; }
+.icon-sidebar:before { content: "\e959"; }
+.icon-sidebar-right:before { content: "\e95a"; }
+.icon-sidebar-left:before { content: "\e95b"; }
+.icon-menu-alt:before { content: "\e95c"; }
+.icon-dashboard:before { content: "\e95d"; }
+.icon-chart:before { content: "\e95e"; }
+.icon-chart-bar:before { content: "\e95f"; }
+.icon-chart-line:before { content: "\e960"; }
+.icon-chart-pie:before { content: "\e961"; }
+.icon-trending-up:before { content: "\e962"; }
+.icon-trending-down:before { content: "\e963"; }
+.icon-dollar-sign:before { content: "\e964"; }
+.icon-credit-card:before { content: "\e965"; }
+.icon-shopping-cart:before { content: "\e966"; }
+.icon-tag:before { content: "\e967"; }
+.icon-tags:before { content: "\e968"; }
+.icon-gift:before { content: "\e969"; }
+.icon-package:before { content: "\e96a"; }
+.icon-box:before { content: "\e96b"; }
+.icon-truck:before { content: "\e96c"; }
+.icon-map:before { content: "\e96d"; }
+.icon-map-pin:before { content: "\e96e"; }
+.icon-navigation:before { content: "\e96f"; }
+.icon-globe:before { content: "\e970"; }
+.icon-earth:before { content: "\e971"; }
+.icon-phone:before { content: "\e972"; }
+.icon-phone-call:before { content: "\e973"; }
+.icon-phone-forwarded:before { content: "\e974"; }
+.icon-phone-incoming:before { content: "\e975"; }
+.icon-phone-outgoing:before { content: "\e976"; }
+.icon-phone-missed:before { content: "\e977"; }
+.icon-phone-off:before { content: "\e978"; }
+.icon-at-sign:before { content: "\e979"; }
+.icon-hash:before { content: "\e97a"; }
+.icon-bold:before { content: "\e97b"; }
+.icon-italic:before { content: "\e97c"; }
+.icon-underline:before { content: "\e97d"; }
+.icon-strikethrough:before { content: "\e97e"; }
+.icon-code:before { content: "\e97f"; }
+.icon-terminal:before { content: "\e980"; }
+.icon-pilcrow:before { content: "\e981"; }
+.icon-list:before { content: "\e982"; }
+.icon-list-ordered:before { content: "\e983"; }
+.icon-list-unordered:before { content: "\e984"; }
+.icon-align-left:before { content: "\e985"; }
+.icon-align-center:before { content: "\e986"; }
+.icon-align-right:before { content: "\e987"; }
+.icon-align-justify:before { content: "\e988"; }
+.icon-indent:before { content: "\e989"; }
+.icon-outdent:before { content: "\e98a"; }
+.icon-quote:before { content: "\e98b"; }
+.icon-corner-up-left:before { content: "\e98c"; }
+.icon-corner-up-right:before { content: "\e98d"; }
+.icon-corner-down-left:before { content: "\e98e"; }
+.icon-corner-down-right:before { content: "\e98f"; }
+.icon-arrow-up:before { content: "\e990"; }
+.icon-arrow-down:before { content: "\e991"; }
+.icon-arrow-left:before { content: "\e992"; }
+.icon-arrow-right:before { content: "\e993"; }
+.icon-chevron-up:before { content: "\e994"; }
+.icon-chevron-down:before { content: "\e995"; }
+.icon-chevron-left:before { content: "\e996"; }
+.icon-chevron-right:before { content: "\e997"; }
+.icon-maximize:before { content: "\e998"; }
+.icon-minimize:before { content: "\e999"; }
+.icon-maximize-2:before { content: "\e99a"; }
+.icon-minimize-2:before { content: "\e99b"; }
+.icon-rotate-cw:before { content: "\e99c"; }
+.icon-rotate-ccw:before { content: "\e99d"; }
+.icon-refresh:before { content: "\e99e"; }
+.icon-repeat:before { content: "\e99f"; }
+.icon-shuffle:before { content: "\e9a0"; }
+.icon-zap:before { content: "\e9a1"; }
+.icon-zap-off:before { content: "\e9a2"; }
+.icon-power:before { content: "\e9a3"; }
+.icon-cpu:before { content: "\e9a4"; }
+.icon-server:before { content: "\e9a5"; }
+.icon-database:before { content: "\e9a6"; }
+.icon-hdd:before { content: "\e9a7"; }
+.icon-printer:before { content: "\e9a8"; }
+.icon-monitor:before { content: "\e9a9"; }
+.icon-smartphone:before { content: "\e9aa"; }
+.icon-tablet:before { content: "\e9ab"; }
+.icon-tv:before { content: "\e9ac"; }
+.icon-cast:before { content: "\e9ad"; }
+.icon-aperture:before { content: "\e9ae"; }
+.icon-target:before { content: "\e9af"; }
+.icon-award:before { content: "\e9b0"; }
+.icon-medal:before { content: "\e9b1"; }
+.icon-crown:before { content: "\e9b2"; }
+.icon-coffee:before { content: "\e9b3"; }
+.icon-beer:before { content: "\e9b4"; }
+.icon-wine:before { content: "\e9b5"; }
+.icon-cocktail:before { content: "\e9b6"; }
+.icon-smile:before { content: "\e9b7"; }
+.icon-frown:before { content: "\e9b8"; }
+.icon-meh:before { content: "\e9b9"; }
+.icon-github:before { content: "\e9ba"; }
+.icon-gitlab:before { content: "\e9bb"; }
+.icon-twitter:before { content: "\e9bc"; }
+.icon-facebook:before { content: "\e9bd"; }
+.icon-instagram:before { content: "\e9be"; }
+.icon-youtube:before { content: "\e9bf"; }
+.icon-linkedin:before { content: "\e9c0"; }
+.icon-pinterest:before { content: "\e9c1"; }
+.icon-whatsapp:before { content: "\e9c2"; }
+.icon-telegram:before { content: "\e9c3"; }
+.icon-wechat:before { content: "\e9c4"; }
+.icon-weibo:before { content: "\e9c5"; }
+.icon-qq:before { content: "\e9c6"; }
+.icon-reddit:before { content: "\e9c7"; }
+.icon-discord:before { content: "\e9c8"; }
+.icon-slack:before { content: "\e9c9"; }
+.icon-figma:before { content: "\e9ca"; }
+.icon-sketch:before { content: "\e9cb"; }
+.icon-adobe:before { content: "\e9cc"; }
+.icon-google:before { content: "\e9cd"; }
+.icon-apple:before { content: "\e9ce"; }
+.icon-microsoft:before { content: "\e9cf"; }
+.icon-amazon:before { content: "\e9d0"; }
+.icon-spotify:before { content: "\e9d1"; }
+.icon-netflix:before { content: "\e9d2"; }
+.icon-tiktok:before { content: "\e9d3"; }
+.icon-snapchat:before { content: "\e9d4"; }
+.icon-medium:before { content: "\e9d5"; }
+.icon-stack-overflow:before { content: "\e9d6"; }
+.icon-npm:before { content: "\e9d7"; }
+.icon-docker:before { content: "\e9d8"; }
+.icon-kubernetes:before { content: "\e9d9"; }
+.icon-jenkins:before { content: "\e9da"; }
+.icon-git:before { content: "\e9db"; }
+.icon-git-branch:before { content: "\e9dc"; }
+.icon-git-commit:before { content: "\e9dd"; }
+.icon-git-merge:before { content: "\e9de"; }
+.icon-git-pull-request:before { content: "\e9df"; }
+.icon-loading:before { content: "\e9e0"; }
+.icon-loading-2:before { content: "\e9e1"; }
+.icon-loading-3:before { content: "\e9e2"; }
+.icon-spinner:before { content: "\e9e3"; }
+.icon-spinner-2:before { content: "\e9e4"; }
+.icon-spinner-3:before { content: "\e9e5"; }
